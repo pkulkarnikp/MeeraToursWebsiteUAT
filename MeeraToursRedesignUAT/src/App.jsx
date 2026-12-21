@@ -226,7 +226,7 @@ function App() {
           </div>
           <div className="hero-visual">
             <div className="hero-image-frame">
-              <img src="/Ertiga.jpg" alt="Meera Tours & Travels cab" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+              <img src="/ertiga.jpg" alt="Meera Tours & Travels cab" onError={(e) => { e.currentTarget.style.display = "none"; }} />
               <div className="image-fallback"><div className="fallback-road"></div><div className="fallback-car">🚙</div><span>YOUR RIDE STARTS HERE</span></div>
             </div>
             <div className="floating-card"><span className="floating-icon">↗</span><div><b>Pune ↔ Mumbai</b><small>Intercity travel enquiries</small></div></div>
