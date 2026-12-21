@@ -404,20 +404,12 @@ function App() {
             <div className="fleet-grid">
               {fleet.map((v, i) => (
                 <article className={`fleet-card ${v.featured ? "featured" : ""}`} key={v.name}>
-                  <div className="fleet-photo">
-                    {v.name === "Suzuki Ertiga" ? (
-                      <img
-                        src={ERTIGA_IMAGE}
-                        alt="Suzuki Ertiga cab"
-                        onError={(e) => { e.currentTarget.style.display = "none"; }}
-                      />
-                    ) : (
-                      <span className="vehicle-emoji">
-                        {["🚘", "🚗", "🚙", "🚐", "🚙", "🚐", "🚌", "🚐"][i]}
-                      </span>
-                    )}
-                    <span className="vehicle-type">{v.type}</span>
-                  </div>
+<div className="fleet-photo">
+  <span className="vehicle-emoji">
+    {["🚘", "🚗", "🚙", "🚐", "🚙", "🚐", "🚌", "🚐"][i]}
+  </span>
+  <span className="vehicle-type">{v.type}</span>
+</div>
 
                   <div className="fleet-info">
                     <h3>{v.name}</h3>
