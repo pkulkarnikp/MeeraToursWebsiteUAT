@@ -5,7 +5,7 @@ import { BUSINESS_INFO } from "./businessConfig.js";
 const WHATSAPP_NUMBER = BUSINESS_INFO.whatsappNumber;
 const phoneDisplay = BUSINESS_INFO.phoneDisplay;
 const GOOGLE_REVIEW_URL = "https://g.page/r/CV5_YKFe2v-JEBE/review";
-const ERTIGA_IMAGE = "/Ertiga.jpg?v=2";
+const ERTIGA_IMAGE = "/Ertiga-20261221.jpg";
 
 const fleet = [
   { name: "Swift Dzire", capacity: "4 + 1 passengers", type: "Sedan", note: "AC / Non-AC options" },
