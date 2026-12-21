@@ -5,8 +5,8 @@ export const BUSINESS_INFO = {
   businessName: "Meera Tours & Travels",
 
   // Main contact and WhatsApp booking number
-  whatsappNumber: "919503893513",
-  phoneDisplay: "+91 95038 93513",
+  whatsappNumber: "917249280653",
+  phoneDisplay: "+91 72492 80653",
 
   // Replace these with your official social profile URLs.
   instagramUrl: "https://www.instagram.com/meeratours_travels?evlk=eGMzaXJmNGNkMGJl",
