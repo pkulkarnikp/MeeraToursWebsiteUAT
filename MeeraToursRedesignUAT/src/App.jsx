@@ -3,6 +3,7 @@ import { BUSINESS_INFO } from "./businessConfig.js";
 
 const WHATSAPP_NUMBER = BUSINESS_INFO.whatsappNumber;
 const phoneDisplay = BUSINESS_INFO.phoneDisplay;
+const GOOGLE_REVIEW_URL = "https://g.page/r/CV5_YKFe2v-JEBE/review";
 
 const fleet = [
   { name: "Swift Dzire", capacity: "4 + 1 passengers", type: "Sedan", note: "AC / Non-AC options" },
@@ -41,7 +42,7 @@ const services = [
   ["Custom Tour Planning", "Share your route and dates to enquire about a trip planned around your needs."]
 ];
 
-const navItems = ["Home", "About", "Services", "Corporate", "Fleet", "Packages", "Enquiry", "Contact"];
+const navItems = ["Home", "About", "Services", "Corporate", "Fleet", "Packages", "Reviews", "Enquiry", "Contact"];
 
 function waLink(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -111,6 +112,72 @@ Additional details: ${form.details || "None"}`;
     <button className="btn btn-primary form-submit" type="submit">Send enquiry on WhatsApp <span>↗</span></button>
     <small className="form-note">No online payment is collected through this form. Final fare and availability are confirmed directly.</small>
   </form>;
+}
+
+
+function GoogleReviews() {
+  return (
+    <section className="google-reviews section-pad" id="reviews">
+      <style>{`
+        .google-reviews { background: #f7f8fa; }
+        .google-review-card {
+          max-width: 920px; margin: 0 auto; padding: 42px 28px;
+          background: #fff; border: 1px solid #e8ebef; border-radius: 22px;
+          box-shadow: 0 16px 45px rgba(20, 35, 55, .07);
+          display: grid; grid-template-columns: 1fr auto; gap: 28px;
+          align-items: center;
+        }
+        .google-review-brand {
+          display: inline-flex; align-items: center; gap: 10px;
+          color: #30343b; font-weight: 700; margin-bottom: 14px;
+        }
+        .google-review-g {
+          font-size: 30px; font-weight: 800; line-height: 1;
+          background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75%);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .google-review-card h2 { margin: 0 0 12px; color: #182536; }
+        .google-review-card p { margin: 0; color: #667085; line-height: 1.75; max-width: 620px; }
+        .google-review-stars { color: #fbbc04; letter-spacing: 4px; font-size: 25px; margin: 16px 0 0; }
+        .google-review-action { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .google-review-action .btn { white-space: nowrap; text-decoration: none; }
+        .google-review-note { color: #87909d; font-size: 12px; text-align: center; }
+        @media (max-width: 700px) {
+          .google-review-card { grid-template-columns: 1fr; padding: 30px 22px; text-align: center; }
+          .google-review-brand { justify-content: center; }
+          .google-review-card p { margin-left: auto; margin-right: auto; }
+        }
+      `}</style>
+      <div className="container">
+        <div className="google-review-card">
+          <div>
+            <div className="google-review-brand">
+              <span className="google-review-g" aria-hidden="true">G</span>
+              <span>MEERA TOURS &amp; TRAVELS ON GOOGLE</span>
+            </div>
+            <h2>How was your journey with us?</h2>
+            <p>
+              Your feedback helps us improve and helps other travellers choose
+              with confidence. If you have travelled with Meera Tours &amp; Travels,
+              take a moment to share your experience on Google.
+            </p>
+            <div className="google-review-stars" aria-label="Rate your experience">★★★★★</div>
+          </div>
+          <div className="google-review-action">
+            <a
+              className="btn btn-primary"
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Write a Google Review <span>↗</span>
+            </a>
+            <span className="google-review-note">Opens Google in a new tab</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function App() {
@@ -224,6 +291,8 @@ function App() {
           </div>
         </div>
       </section>
+
+      <GoogleReviews />
 
       <section className="why section-pad">
         <div className="container why-grid">
