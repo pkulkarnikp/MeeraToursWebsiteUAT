@@ -200,55 +200,56 @@ Please confirm room availability and share the details. I understand this is an 
   return (
     <section className="stay-rooms section-pad" id="stay-rooms">
       <style>{`
-        .stay-rooms { background: #f7f8fa; }
-        .stay-layout {
-          display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px;
-          align-items: start;
-        }
-        .stay-property {
-          background: #fff; border: 1px solid #e8ebef; border-radius: 22px;
-          overflow: hidden; box-shadow: 0 14px 38px rgba(20,35,55,.06);
-        }
-        .stay-placeholder {
-          min-height: 205px; display: grid; place-items: center;
-          background: linear-gradient(135deg, #e9f0eb, #dce8e1);
-          color: #315b48; text-align: center; padding: 24px;
-        }
-        .stay-placeholder span { display: block; font-size: 48px; margin-bottom: 8px; }
-        .stay-property-content { padding: 25px; }
-        .stay-property-content h3 { margin: 0 0 7px; color: #182536; font-size: 23px; }
-        .stay-location { color: #667085; margin: 0 0 18px; }
-        .stay-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
-        .stay-fact { background: #f7f8fa; border-radius: 12px; padding: 12px; }
-        .stay-fact strong { display: block; color: #243447; font-size: 14px; }
-        .stay-fact small { color: #667085; }
-        .stay-facilities { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
-        .stay-facilities li { background: #edf5ef; color: #315b48; border-radius: 30px; padding: 7px 11px; font-size: 12px; }
-        .stay-form {
-          background: #fff; border: 1px solid #e8ebef; border-radius: 22px;
-          padding: 28px; box-shadow: 0 14px 38px rgba(20,35,55,.06);
-        }
-        .stay-form h3 { margin: 0 0 8px; color: #182536; font-size: 23px; }
-        .stay-form > p { color: #667085; line-height: 1.65; margin: 0 0 20px; }
-        .stay-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .stay-form label { display: flex; flex-direction: column; gap: 7px; color: #344054; font-size: 13px; font-weight: 600; }
-        .stay-form input, .stay-form select {
-          width: 100%; min-width: 0; border: 1px solid #d9dee7; border-radius: 9px;
-          padding: 12px; background: #fff; color: #243447; font: inherit;
-        }
+        .stay-rooms { background: linear-gradient(180deg, #f5f8f6 0%, #eef4f0 100%); }
+        .stay-rooms .section-heading { max-width: 850px; margin: 0 auto 42px; text-align: center; }
+        .stay-rooms .section-heading .eyebrow { font-size: 14px; letter-spacing: 2.2px; font-weight: 800; }
+        .stay-rooms .section-heading h2 { font-size: clamp(36px, 5vw, 54px); line-height: 1.12; margin: 14px 0; color: #18382b; }
+        .stay-rooms .section-heading p { font-size: 18px; line-height: 1.75; max-width: 720px; margin: 0 auto; color: #5d6d63; }
+        .stay-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; align-items: start; }
+        .stay-property { background: #fff; border: 1px solid #dfe9e2; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 55px rgba(24,56,43,.10); }
+        .stay-placeholder { min-height: 270px; display: grid; place-items: center; background: radial-gradient(circle at 15% 15%, #f9e9c9, transparent 35%), linear-gradient(135deg, #dcebe1, #b9d2c2); color: #214b36; text-align: center; padding: 30px; }
+        .stay-placeholder span { display: block; font-size: 62px; margin-bottom: 10px; }
+        .stay-placeholder strong { font-size: 19px; letter-spacing: .3px; }
+        .stay-property-content { padding: 32px; }
+        .stay-property-content > .eyebrow { font-size: 13px; letter-spacing: 1.8px; font-weight: 800; color: #47745a; }
+        .stay-property-content h3 { margin: 10px 0 8px; color: #18382b; font-size: clamp(27px, 3vw, 34px); line-height: 1.2; }
+        .stay-location { color: #68796f; margin: 0 0 22px; font-size: 17px; }
+        .stay-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 22px 0; }
+        .stay-fact { background: #f2f7f3; border: 1px solid #e4eee6; border-radius: 15px; padding: 17px; }
+        .stay-fact strong { display: block; color: #234a34; font-size: 17px; margin-bottom: 4px; }
+        .stay-fact small { color: #718075; font-size: 13px; }
+        .stay-property-content > strong { font-size: 17px; color: #253d30; }
+        .stay-facilities { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; margin: 13px 0 0; list-style: none; }
+        .stay-facilities li { background: #e8f3eb; color: #28563b; border: 1px solid #d5e8da; border-radius: 30px; padding: 9px 14px; font-size: 14px; font-weight: 650; }
+        .stay-form { background: #fff; border: 1px solid #dfe9e2; border-radius: 26px; padding: 32px; box-shadow: 0 20px 55px rgba(24,56,43,.10); }
+        .stay-form h3 { margin: 0 0 10px; color: #18382b; font-size: 28px; }
+        .stay-form > p { color: #68796f; line-height: 1.7; margin: 0 0 24px; font-size: 16px; }
+        .stay-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+        .stay-form label { display: flex; flex-direction: column; gap: 8px; color: #344b3c; font-size: 15px; font-weight: 700; }
+        .stay-form input, .stay-form select { width: 100%; min-width: 0; border: 1px solid #d4dfd7; border-radius: 12px; padding: 14px; background: #fff; color: #243b2e; font: inherit; font-size: 15px; min-height: 50px; }
+        .stay-form input:focus, .stay-form select:focus { outline: 2px solid #8db99a; border-color: #548263; }
         .stay-form .stay-full { grid-column: 1 / -1; }
-        .stay-form .btn { width: 100%; margin-top: 18px; }
-        .stay-note { display: block; margin-top: 12px; color: #87909d; font-size: 12px; line-height: 1.5; }
-        .stay-coming { margin-top: 28px; padding: 20px 22px; border: 1px dashed #cbd5df; border-radius: 16px; }
-        .stay-coming h3 { margin: 0 0 12px; color: #243447; font-size: 17px; }
-        .stay-coming-list { display: flex; flex-wrap: wrap; gap: 9px; }
-        .stay-coming-list span { background: #eef1f5; color: #596579; border-radius: 30px; padding: 8px 12px; font-size: 13px; }
-        @media (max-width: 800px) {
-          .stay-layout { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 480px) {
+        .stay-form .btn { width: 100%; margin-top: 22px; min-height: 54px; font-size: 16px; }
+        .stay-note { display: block; margin-top: 14px; color: #78877d; font-size: 13px; line-height: 1.65; }
+        .stay-coming { margin-top: 28px; padding: 25px; border: 1px solid #dce8df; border-radius: 22px; background: rgba(255,255,255,.72); }
+        .stay-coming-heading { margin-bottom: 17px; }
+        .stay-coming-heading span { display: block; color: #598068; font-size: 12px; letter-spacing: 1.8px; font-weight: 800; margin-bottom: 6px; }
+        .stay-coming h3 { margin: 0; color: #1d3e2c; font-size: 23px; }
+        .stay-coming-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .stay-destination { position: relative; overflow: hidden; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 17px; border-radius: 16px; background: linear-gradient(145deg, #eaf3ed, #dcebe1); border: 1px solid #d5e6da; }
+        .stay-destination:nth-child(2) { background: linear-gradient(145deg, #f7efe0, #f0e3cb); border-color: #ebdfc9; }
+        .stay-destination:nth-child(3) { background: linear-gradient(145deg, #e8eff6, #dce7f0); border-color: #d8e3ed; }
+        .stay-destination strong { color: #244832; font-size: 18px; line-height: 1.2; }
+        .stay-destination small { align-self: flex-start; background: rgba(255,255,255,.8); color: #5b6d61; border-radius: 30px; padding: 6px 10px; font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
+        @media (max-width: 900px) { .stay-layout { grid-template-columns: 1fr; } }
+        @media (max-width: 560px) {
+          .stay-rooms .section-heading h2 { font-size: 35px; }
+          .stay-rooms .section-heading p { font-size: 16px; }
+          .stay-property-content, .stay-form { padding: 23px 19px; }
           .stay-form-grid, .stay-facts { grid-template-columns: 1fr; }
-          .stay-form { padding: 22px 18px; }
+          .stay-coming { padding: 19px; }
+          .stay-coming-list { grid-template-columns: 1fr; }
+          .stay-destination { min-height: 94px; }
         }
       `}</style>
 
@@ -286,11 +287,14 @@ Please confirm room availability and share the details. I understand this is an 
             </article>
 
             <div className="stay-coming">
-              <h3>More destinations coming soon</h3>
+              <div className="stay-coming-heading">
+                <span>EXPANDING OUR STAY NETWORK</span>
+                <h3>More beautiful stays coming soon</h3>
+              </div>
               <div className="stay-coming-list">
-                <span>Ratnagiri</span>
-                <span>Guhagar</span>
-                <span>Other Konkan destinations</span>
+                <div className="stay-destination"><strong>Ratnagiri</strong><small>Coming Soon</small></div>
+                <div className="stay-destination"><strong>Guhagar</strong><small>Coming Soon</small></div>
+                <div className="stay-destination"><strong>Konkan Coast</strong><small>Coming Soon</small></div>
               </div>
             </div>
           </div>
