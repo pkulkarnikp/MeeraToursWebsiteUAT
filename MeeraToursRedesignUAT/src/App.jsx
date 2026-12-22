@@ -44,7 +44,7 @@ const services = [
   ["Custom Tour Planning", "Share your route and dates to enquire about a trip planned around your needs."]
 ];
 
-const navItems = ["Home", "About", "Services", "Corporate", "Fleet", "Packages", "Reviews", "Enquiry", "Contact"];
+const navItems = ["Home", "About", "Services", "Corporate", "Fleet", "Packages", "Stay & Rooms", "Reviews", "Enquiry", "Contact"];
 
 function waLink(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -156,6 +156,184 @@ Additional details: ${form.details || "None"}`;
   );
 }
 
+
+function RoomBooking() {
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    checkIn: "",
+    checkOut: "",
+    guests: "1-4",
+    rooms: "1"
+  });
+
+  const update = (e) => {
+    const { name, value } = e.target;
+    setForm((current) => ({
+      ...current,
+      [name]: value,
+      ...(name === "rooms" && value === "1" && current.guests === "5-8" ? { guests: "1-4" } : {})
+    }));
+  };
+
+  const submit = (e) => {
+    e.preventDefault();
+
+    const message = `MEERA TOURS & TRAVELS - ROOM BOOKING ENQUIRY
+Property: Banashankari Yatri Niwas
+Location: Akkalkot, Maharashtra
+Room type: Non-AC Family Room
+Number of rooms requested: ${form.rooms}
+Guests: ${form.guests}
+Check-in date: ${form.checkIn}
+Check-out date: ${form.checkOut}
+Customer name: ${form.name}
+Mobile number: ${form.phone}
+
+Please confirm room availability and share the details. I understand this is an enquiry and not a confirmed booking.`;
+
+    window.open(waLink(message), "_blank", "noopener,noreferrer");
+  };
+
+  const today = new Date().toISOString().split("T")[0];
+
+  return (
+    <section className="stay-rooms section-pad" id="stay-rooms">
+      <style>{`
+        .stay-rooms { background: #f7f8fa; }
+        .stay-layout {
+          display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px;
+          align-items: start;
+        }
+        .stay-property {
+          background: #fff; border: 1px solid #e8ebef; border-radius: 22px;
+          overflow: hidden; box-shadow: 0 14px 38px rgba(20,35,55,.06);
+        }
+        .stay-placeholder {
+          min-height: 205px; display: grid; place-items: center;
+          background: linear-gradient(135deg, #e9f0eb, #dce8e1);
+          color: #315b48; text-align: center; padding: 24px;
+        }
+        .stay-placeholder span { display: block; font-size: 48px; margin-bottom: 8px; }
+        .stay-property-content { padding: 25px; }
+        .stay-property-content h3 { margin: 0 0 7px; color: #182536; font-size: 23px; }
+        .stay-location { color: #667085; margin: 0 0 18px; }
+        .stay-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+        .stay-fact { background: #f7f8fa; border-radius: 12px; padding: 12px; }
+        .stay-fact strong { display: block; color: #243447; font-size: 14px; }
+        .stay-fact small { color: #667085; }
+        .stay-facilities { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
+        .stay-facilities li { background: #edf5ef; color: #315b48; border-radius: 30px; padding: 7px 11px; font-size: 12px; }
+        .stay-form {
+          background: #fff; border: 1px solid #e8ebef; border-radius: 22px;
+          padding: 28px; box-shadow: 0 14px 38px rgba(20,35,55,.06);
+        }
+        .stay-form h3 { margin: 0 0 8px; color: #182536; font-size: 23px; }
+        .stay-form > p { color: #667085; line-height: 1.65; margin: 0 0 20px; }
+        .stay-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .stay-form label { display: flex; flex-direction: column; gap: 7px; color: #344054; font-size: 13px; font-weight: 600; }
+        .stay-form input, .stay-form select {
+          width: 100%; min-width: 0; border: 1px solid #d9dee7; border-radius: 9px;
+          padding: 12px; background: #fff; color: #243447; font: inherit;
+        }
+        .stay-form .stay-full { grid-column: 1 / -1; }
+        .stay-form .btn { width: 100%; margin-top: 18px; }
+        .stay-note { display: block; margin-top: 12px; color: #87909d; font-size: 12px; line-height: 1.5; }
+        .stay-coming { margin-top: 28px; padding: 20px 22px; border: 1px dashed #cbd5df; border-radius: 16px; }
+        .stay-coming h3 { margin: 0 0 12px; color: #243447; font-size: 17px; }
+        .stay-coming-list { display: flex; flex-wrap: wrap; gap: 9px; }
+        .stay-coming-list span { background: #eef1f5; color: #596579; border-radius: 30px; padding: 8px 12px; font-size: 13px; }
+        @media (max-width: 800px) {
+          .stay-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+          .stay-form-grid, .stay-facts { grid-template-columns: 1fr; }
+          .stay-form { padding: 22px 18px; }
+        }
+      `}</style>
+
+      <div className="container">
+        <SectionHeading
+          eyebrow="STAY WITH MEERA"
+          title={<>Room stays for your<br /><em>next visit.</em></>}
+          text="Enquire about accommodation at Akkalkot. Our team will confirm availability and share booking details directly."
+        />
+
+        <div className="stay-layout">
+          <div>
+            <article className="stay-property">
+              <div className="stay-placeholder">
+                <div><span aria-hidden="true">🏨</span><strong>Room photographs coming soon</strong></div>
+              </div>
+              <div className="stay-property-content">
+                <span className="eyebrow">AKKALKOT, MAHARASHTRA</span>
+                <h3>Banashankari Yatri Niwas</h3>
+                <p className="stay-location">Family accommodation in Akkalkot</p>
+                <div className="stay-facts">
+                  <div className="stay-fact"><strong>2 Family Rooms</strong><small>Available to enquire</small></div>
+                  <div className="stay-fact"><strong>Non-AC</strong><small>Room type</small></div>
+                  <div className="stay-fact"><strong>Up to 4 guests</strong><small>Per room</small></div>
+                  <div className="stay-fact"><strong>24-hour check-in</strong><small>Confirm timing when booking</small></div>
+                </div>
+                <strong>Facilities</strong>
+                <ul className="stay-facilities">
+                  <li>Attached bathroom</li>
+                  <li>Hot water</li>
+                  <li>Parking</li>
+                </ul>
+                <p className="stay-note">Room prices are not displayed on the website. Please enquire for rates and availability.</p>
+              </div>
+            </article>
+
+            <div className="stay-coming">
+              <h3>More destinations coming soon</h3>
+              <div className="stay-coming-list">
+                <span>Ratnagiri</span>
+                <span>Guhagar</span>
+                <span>Other Konkan destinations</span>
+              </div>
+            </div>
+          </div>
+
+          <form className="stay-form" onSubmit={submit}>
+            <h3>Enquire about a room</h3>
+            <p>Share your stay details. Your enquiry will open in WhatsApp for you to send to our team.</p>
+            <div className="stay-form-grid">
+              <label className="stay-full">Your name *
+                <input required name="name" value={form.name} onChange={update} placeholder="Enter your name" />
+              </label>
+              <label className="stay-full">Mobile number *
+                <input required name="phone" type="tel" value={form.phone} onChange={update} placeholder="Your contact number" />
+              </label>
+              <label>Check-in date *
+                <input required name="checkIn" type="date" min={today} value={form.checkIn} onChange={update} />
+              </label>
+              <label>Check-out date *
+                <input required name="checkOut" type="date" min={form.checkIn || today} value={form.checkOut} onChange={update} />
+              </label>
+              <label>Number of rooms
+                <select name="rooms" value={form.rooms} onChange={update}>
+                  <option value="1">1 room</option>
+                  <option value="2">2 rooms</option>
+                </select>
+              </label>
+              <label>Number of guests
+                <select name="guests" value={form.guests} onChange={update}>
+                  <option value="1-4">1–4 guests</option>
+                  {form.rooms === "2" && <option value="5-8">5–8 guests</option>}
+                </select>
+              </label>
+            </div>
+            <button className="btn btn-primary" type="submit">Enquire on WhatsApp <span>↗</span></button>
+            <small className="stay-note">This is a booking enquiry, not an instant confirmation. Room availability and price will be confirmed by our team on WhatsApp.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
 function GoogleReviews() {
   return (
     <section className="google-reviews section-pad" id="reviews">
@@ -226,7 +404,7 @@ function App() {
   const go = (name) => {
     setActive(name);
     setMobileOpen(false);
-    document.getElementById(name.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(name === "Stay & Rooms" ? "stay-rooms" : name.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -457,6 +635,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        <RoomBooking />
 
         <GoogleReviews />
 
