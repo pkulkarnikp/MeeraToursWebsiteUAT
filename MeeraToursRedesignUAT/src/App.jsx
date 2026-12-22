@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BUSINESS_INFO } from "./businessConfig.js";
 
 const WHATSAPP_NUMBER = BUSINESS_INFO.whatsappNumber;
@@ -338,63 +338,121 @@ Please confirm room availability and share the details. I understand this is an 
 }
 
 
+const customerReviews = [
+  {
+    name: "Sankar Sripada",
+    meta: "3 reviews · 5 photos · Edited 2 weeks ago",
+    avatar: "https://lh3.googleusercontent.com/a/ACg8ocJtMmB0T04H1hT5a2DPUZVxJew7EVO-vT3ak5zqcPd_FFS1fg=w96-h96-p-rp-mo-br100",
+    text: "Very helpful team. Clean and safe car. Very comfortable day trip to Bhimashankar Jyotirling and back from Pune. Mr Rajesh who guided us is a great gentleman. He explained everything well and directed us throughout the day. He is a very conscious and safe driver during rough-road driving en route. He made sure we had safe darshan without us being conned by any touts etc. Many thanks Mr Rajesh 🙏🏽🙏🏽🙏🏽"
+  },
+  {
+    name: "Chetan Kulkarni",
+    meta: "1 review · a month ago",
+    avatar: "https://lh3.googleusercontent.com/a/ACg8ocL2EcE9myRpT6caVnzIuG7PVyzHmgLJFN18xi4ThXzVlhe9vw=w96-h96-p-rp-mo-br100",
+    text: "Had a very good experience with Meera Tours & Travels during our 2-day Pune to Chhatrapati Sambhajinagar trip with my family. Special thanks to Mr. Pavan for his safe driving, polite behavior and caring attitude throughout the journey. He made our travel comfortable and stress-free. Highly recommended to anyone looking for safe, reliable and comfortable travel service. Thank you for the wonderful experience!"
+  },
+  {
+    name: "Dipti Talwalkar",
+    meta: "7 reviews · a month ago",
+    avatar: "https://lh3.googleusercontent.com/a/ACg8ocImz_GkYoKjA_zaZ1gkA_Lgu4Po28DOo__UDV11EqFszgHjyvDK=w96-h96-p-rp-mo-br100",
+    text: "Very nice and safe experience! I travelled alone in the midnight from Mumbai airport to Pune, and it was completely safe. Both my flights were delayed by 8 hours, and my cab was rescheduled accordingly. The driver was polite and drove safely to the destination. Pranav sir kept checking with me during the drive to make sure everything was going well. Highly recommended if you are travelling alone, with family or even at night."
+  }
+];
+
 function GoogleReviews() {
+  const [currentReview, setCurrentReview] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCurrentReview((current) => (current + 1) % customerReviews.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const showReview = (index) => {
+    setCurrentReview((index + customerReviews.length) % customerReviews.length);
+  };
+  const review = customerReviews[currentReview];
+
   return (
     <section className="google-reviews section-pad" id="reviews">
       <style>{`
-        .google-reviews { background: #f7f8fa; }
-        .google-review-card {
-          max-width: 920px; margin: 0 auto; padding: 42px 28px;
-          background: #fff; border: 1px solid #e8ebef; border-radius: 22px;
-          box-shadow: 0 16px 45px rgba(20, 35, 55, .07);
-          display: grid; grid-template-columns: 1fr auto; gap: 28px;
-          align-items: center;
-        }
-        .google-review-brand {
-          display: inline-flex; align-items: center; gap: 10px;
-          color: #30343b; font-weight: 700; margin-bottom: 14px;
-        }
-        .google-review-g {
-          font-size: 30px; font-weight: 800; line-height: 1;
-          background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75%);
-          -webkit-background-clip: text; background-clip: text; color: transparent;
-        }
-        .google-review-card h2 { margin: 0 0 12px; color: #182536; }
-        .google-review-card p { margin: 0; color: #667085; line-height: 1.75; max-width: 620px; }
-        .google-review-stars { color: #fbbc04; letter-spacing: 4px; font-size: 25px; margin: 16px 0 0; }
-        .google-review-action { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-        .google-review-action .btn { white-space: nowrap; text-decoration: none; }
-        .google-review-note { color: #87909d; font-size: 12px; text-align: center; }
-        @media (max-width: 700px) {
-          .google-review-card { grid-template-columns: 1fr; padding: 30px 22px; text-align: center; }
-          .google-review-brand { justify-content: center; }
-          .google-review-card p { margin-left: auto; margin-right: auto; }
+        .google-reviews { background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); }
+        .google-reviews .section-heading { text-align: center; max-width: 760px; margin: 0 auto 34px; }
+        .google-reviews .section-heading h2 { color: #182536; font-size: clamp(32px, 4vw, 46px); margin: 10px 0; }
+        .google-reviews .section-heading p { color: #667085; font-size: 17px; line-height: 1.7; }
+        .google-review-wrap { max-width: 900px; margin: 0 auto; }
+        .google-review-card { position: relative; min-height: 330px; padding: 36px 42px; background: #fff; border: 1px solid #e4e9ef; border-radius: 25px; box-shadow: 0 18px 55px rgba(20,35,55,.09); display: flex; flex-direction: column; justify-content: space-between; }
+        .google-review-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+        .google-review-person { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .google-review-avatar { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; background: #edf1f5; border: 2px solid #eef2f6; }
+        .google-review-person strong { display: block; color: #1d2939; font-size: 18px; line-height: 1.3; }
+        .google-review-person small { display: block; color: #87909d; font-size: 13px; margin-top: 4px; }
+        .google-review-google { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; color: #475467; font-size: 13px; font-weight: 750; }
+        .google-review-g { font-size: 27px; font-weight: 850; line-height: 1; background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .google-review-quote { color: #344054; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.85; margin: 0 0 28px; }
+        .google-review-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+        .google-review-arrows { display: flex; gap: 9px; }
+        .google-review-arrows button { width: 42px; height: 42px; border: 1px solid #d8e0e8; border-radius: 50%; background: #fff; color: #263b50; font-size: 23px; cursor: pointer; transition: .2s ease; }
+        .google-review-arrows button:hover { background: #18382b; border-color: #18382b; color: #fff; }
+        .google-review-dots { display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .google-review-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 20px; background: #cbd5df; cursor: pointer; transition: .2s ease; }
+        .google-review-dots button.active { width: 26px; background: #2f7650; }
+        .google-review-footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 15px; margin-top: 25px; }
+        .google-review-footer p { margin: 0; color: #667085; font-size: 14px; }
+        .google-review-footer .btn { text-decoration: none; }
+        .google-review-disclaimer { display: block; text-align: center; color: #98a2b3; font-size: 11px; margin-top: 13px; }
+        @media (max-width: 600px) {
+          .google-review-card { padding: 25px 20px; min-height: 390px; }
+          .google-review-top { align-items: flex-start; }
+          .google-review-avatar { width: 48px; height: 48px; }
+          .google-review-person strong { font-size: 16px; }
+          .google-review-person small { font-size: 11px; }
+          .google-review-google span:last-child { display: none; }
+          .google-review-quote { font-size: 16px; line-height: 1.75; }
+          .google-review-footer { flex-direction: column; text-align: center; }
         }
       `}</style>
 
       <div className="container">
-        <div className="google-review-card">
-          <div>
-            <div className="google-review-brand">
-              <span className="google-review-g" aria-hidden="true">G</span>
-              <span>MEERA TOURS &amp; TRAVELS ON GOOGLE</span>
-            </div>
-            <h2>How was your journey with us?</h2>
-            <p>
-              Your feedback helps us improve and helps other travellers choose
-              with confidence. If you have travelled with Meera Tours &amp; Travels,
-              take a moment to share your experience on Google.
-            </p>
-            <div className="google-review-stars" aria-label="Rate your experience">★★★★★</div>
-          </div>
+        <SectionHeading
+          eyebrow="REAL EXPERIENCES · GOOGLE REVIEWS"
+          title={<>Journeys remembered.<br /><em>Experiences shared.</em></>}
+          text="A few words from customers who have travelled with Meera Tours & Travels."
+        />
 
-          <div className="google-review-action">
-            <a className="btn btn-primary" href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer">
-              Write a Google Review <span>↗</span>
-            </a>
-            <span className="google-review-note">Opens Google in a new tab</span>
-          </div>
+        <div className="google-review-wrap" aria-live="polite">
+          <article className="google-review-card">
+            <div>
+              <div className="google-review-top">
+                <div className="google-review-person">
+                  <img className="google-review-avatar" src={review.avatar} alt={`${review.name} profile`} />
+                  <div><strong>{review.name}</strong><small>{review.meta}</small></div>
+                </div>
+                <div className="google-review-google"><span className="google-review-g" aria-hidden="true">G</span><span>Google review</span></div>
+              </div>
+              <p className="google-review-quote">“{review.text}”</p>
+            </div>
+            <div className="google-review-controls">
+              <div className="google-review-arrows">
+                <button type="button" onClick={() => showReview(currentReview - 1)} aria-label="Previous review">‹</button>
+                <button type="button" onClick={() => showReview(currentReview + 1)} aria-label="Next review">›</button>
+              </div>
+              <div className="google-review-dots" aria-label="Choose a review">
+                {customerReviews.map((item, index) => (
+                  <button key={item.name} type="button" className={index === currentReview ? "active" : ""} onClick={() => showReview(index)} aria-label={`Show review ${index + 1}`} aria-current={index === currentReview ? "true" : undefined} />
+                ))}
+              </div>
+              <span style={{ color: "#87909d", fontSize: 13 }}>{currentReview + 1} / {customerReviews.length}</span>
+            </div>
+          </article>
         </div>
+
+        <div className="google-review-footer">
+          <p>Travelled with us? We'd love to hear about your experience.</p>
+          <a className="btn btn-primary" href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer">Write a Google Review <span>↗</span></a>
+        </div>
+        <small className="google-review-disclaimer">Customer comments shared from Google reviews. Select “Read more” on Google for the original review details.</small>
       </div>
     </section>
   );
